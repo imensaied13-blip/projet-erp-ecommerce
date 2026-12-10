@@ -3,7 +3,7 @@
 Boutique en ligne d'électronique avec chatbot IA et relance des paniers abandonnés.
 
 ## Équipe
-Imen Saie (cheffe), Emna Warteni, Dorra Mani, Senda Slimen, Maha Glai, Siwar Belhaj Ali
+Imen Saied (cheffe), Emna Warteni, Dorra Mani, Senda Slimen, Maha Glai, Siwar Belhaj Ali
 
 ## Prérequis
 Docker Desktop, Git, VS Code.
