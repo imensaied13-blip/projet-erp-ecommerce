@@ -1,0 +1,189 @@
+{
+  "name": "Chatbot Boutique",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {
+          "allowedOrigins": "http://localhost:8069"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        144,
+        -32
+      ],
+      "id": "a9630443-56da-4084-b080-9e5303e633e8",
+      "name": "When chat message received",
+      "webhookId": "f021db9f-2c78-43f6-935a-070620f7f867"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Tu es l'assistant de notre boutique en ligne d'électronique. Tu réponds en français, de façon courte et polie. Pour le stock et les commandes, utilise toujours les outils Odoo, n'invente jamais de réponse.\nLes prix sont en dinars tunisiens (DT), jamais en euros. Si un produit est en rupture de stock, dis-le clairement.\nPour le suivi d'une commande, demande le numéro de commande (exemple S00001) s'il n'est pas donné. Traduis l'état ainsi : draft = devis, sent = devis envoyé, sale = confirmée, cancel = annulée. Si aucune commande n'existe avec ce numéro, dis-le poliment."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        464,
+        -64
+      ],
+      "id": "c5525e15-26df-4b4e-9432-db5de48e89e2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        288
+      ],
+      "id": "a73ce951-8f09-40d2-b10a-3fed3533682d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SBXcCjtI2TlvPTHA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Liste des produits de la boutique avec leur prix de vente et leur stock disponible",
+        "authentication": "odooApi",
+        "resource": "custom",
+        "customResource": {
+          "__rl": true,
+          "value": "product.template",
+          "mode": "list",
+          "cachedResultName": "Product"
+        },
+        "returnAll": true,
+        "options": {
+          "fieldsList": "name,qty_available,list_price"
+        }
+      },
+      "type": "n8n-nodes-base.odooTool",
+      "typeVersion": 2,
+      "position": [
+        624,
+        144
+      ],
+      "id": "588d9646-ebfb-446d-9b7f-e25536c2336d",
+      "name": "Get many records in Odoo",
+      "credentials": {
+        "odooApi": {
+          "id": "wk0m0EOannib6rTw",
+          "name": "Odoo account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Cherche une commande client par son numéro (exemple S00001) et donne son état et son montant total",
+        "authentication": "odooApi",
+        "resource": "custom",
+        "customResource": {
+          "__rl": true,
+          "value": "sale.order",
+          "mode": "list",
+          "cachedResultName": "Sales Order"
+        },
+        "limit": 5,
+        "options": {
+          "fieldsList": "name,state,amount_total,date_order"
+        },
+        "filters": {
+          "filter": [
+            {
+              "fieldName": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('filter0_Value', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odooTool",
+      "typeVersion": 2,
+      "position": [
+        720,
+        96
+      ],
+      "id": "84555e50-6433-4790-8e98-460e0d88da4f",
+      "name": "Get many records in Odoo1",
+      "credentials": {
+        "odooApi": {
+          "id": "wk0m0EOannib6rTw",
+          "name": "Odoo account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many records in Odoo": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many records in Odoo1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fc0ad8c7-23c7-43af-a803-a92dfe87566b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "213a7d60efb44ea0df65817ef304b441531322e005efcee299cd310fea48e738"
+  },
+  "nodeGroups": [],
+  "id": "fDl4yPDAypAR59rU",
+  "tags": []
+}
