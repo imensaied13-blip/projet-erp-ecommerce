@@ -1,0 +1,172 @@
+{
+  "name": "Relance paniers abandonnés",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        -64
+      ],
+      "id": "e4b119ff-68c7-45eb-ab0a-1f51abb81a9d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "resource": "custom",
+        "customResource": {
+          "__rl": true,
+          "value": "sale.order",
+          "mode": "list",
+          "cachedResultName": "Sales Order"
+        },
+        "limit": 10,
+        "options": {
+          "fieldsList": "name,partner_id,amount_total,date_order,write_date,website_id,state"
+        },
+        "filters": {
+          "filter": [
+            {
+              "fieldName": "state",
+              "value": "draft"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        16,
+        -64
+      ],
+      "id": "94543b3a-7d38-4380-862c-b1ff345277d5",
+      "name": "Get many records",
+      "credentials": {
+        "odooApi": {
+          "id": "wk0m0EOannib6rTw",
+          "name": "Odoo account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6cac11f6-7c76-4416-9bbe-70940f3bc5a6",
+              "leftValue": "={{ $json.website_id[0] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b32b4e11-9957-44ef-baa2-5cc4b6354eef",
+              "leftValue": "={{ $now.diff(DateTime.fromSQL($json.write_date, { zone: 'utc' }), 'hours').hours }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        240,
+        -64
+      ],
+      "id": "2c50c49f-5124-49a7-a7b8-0c122a64ce63",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "odooApi",
+        "operation": "get",
+        "contactId": {
+          "__rl": true,
+          "value": "={{ $json.partner_id[0] }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 2,
+      "position": [
+        464,
+        -160
+      ],
+      "id": "e1e62fd1-5149-4b88-83fc-3255de252e4d",
+      "name": "Get a contact",
+      "credentials": {
+        "odooApi": {
+          "id": "wk0m0EOannib6rTw",
+          "name": "Odoo account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many records": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ecce590f-0f2c-4148-8fa1-714279cf34e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "213a7d60efb44ea0df65817ef304b441531322e005efcee299cd310fea48e738"
+  },
+  "nodeGroups": [],
+  "id": "bSI1BX7zPvLAgkKU",
+  "tags": []
+}
