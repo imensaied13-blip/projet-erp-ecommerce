@@ -7,4 +7,8 @@
     'data': [],
     'installable': True,
     'application': True,
+    'data': [
+        'security/ir.model.access.csv',
+        'views/loyalty_views.xml',
+    ],
 }

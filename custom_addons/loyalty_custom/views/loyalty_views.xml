@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Vue Liste (Historique des points) -->
+    <record id="view_loyalty_points_list" model="ir.ui.view">
+        <field name="name">loyalty.points.list</field>
+        <field name="model">loyalty.points</field>
+        <field name="arch" type="xml">
+            <list string="Mouvements de points" create="false" edit="false">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <field name="type"/>
+                <field name="points" sum="Total Points"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Vue Formulaire (Détail d'un mouvement) -->
+    <record id="view_loyalty_points_form" model="ir.ui.view">
+        <field name="name">loyalty.points.form</field>
+        <field name="model">loyalty.points</field>
+        <field name="arch" type="xml">
+            <form string="Mouvement de points">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="order_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="type"/>
+                            <field name="points"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Action et Menu dans Ventes -->
+    <record id="action_loyalty_points" model="ir.actions.act_window">
+        <field name="name">Points de fidélité</field>
+        <field name="res_model">loyalty.points</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_loyalty_points_root"
+              name="Fidélité"
+              parent="sale.sale_menu_root"
+              sequence="30"/>
+
+    <menuitem id="menu_loyalty_points"
+              name="Historique des points"
+              parent="menu_loyalty_points_root"
+              action="action_loyalty_points"
+              sequence="10"/>
+
+    <!-- 4. Héritage Fiche Client (Affichage du Total points) -->
+    <record id="view_partner_form_loyalty" model="ir.ui.view">
+        <field name="name">res.partner.form.loyalty</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="action" name="%(action_loyalty_points)d"
+                        icon="fa-star" context="{'search_default_partner_id': id}">
+                    <field string="Points Fidélité" name="total_points" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 5. Héritage Commande (Bouton "Utiliser mes points") -->
+    <record id="view_order_form_loyalty" model="ir.ui.view">
+        <field name="name">sale.order.form.loyalty</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_use_loyalty_points"
+                        string="Utiliser mes points"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
