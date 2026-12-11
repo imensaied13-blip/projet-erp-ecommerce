@@ -12,12 +12,12 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.5,
       "position": [
-        144,
-        -32
+        0,
+        32
       ],
-      "id": "a9630443-56da-4084-b080-9e5303e633e8",
+      "id": "f1942748-bdca-4737-a377-59340dd0a022",
       "name": "When chat message received",
-      "webhookId": "f021db9f-2c78-43f6-935a-070620f7f867"
+      "webhookId": "32d5f608-e9ef-4603-9fe9-6f757e9e3906"
     },
     {
       "parameters": {
@@ -28,27 +28,28 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        464,
-        -64
+        320,
+        0
       ],
-      "id": "c5525e15-26df-4b4e-9432-db5de48e89e2",
+      "id": "e8532536-f659-42aa-8895-462a6f26a557",
       "name": "AI Agent"
     },
     {
       "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        272,
-        288
+        128,
+        352
       ],
-      "id": "a73ce951-8f09-40d2-b10a-3fed3533682d",
+      "id": "960e3258-725b-4503-a182-c13a9a271b56",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "SBXcCjtI2TlvPTHA",
+          "id": "EKsjsADSxglCeGss",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -57,7 +58,6 @@
       "parameters": {
         "descriptionType": "manual",
         "toolDescription": "Liste des produits de la boutique avec leur prix de vente et leur stock disponible",
-        "authentication": "odooApi",
         "resource": "custom",
         "customResource": {
           "__rl": true,
@@ -73,15 +73,15 @@
       "type": "n8n-nodes-base.odooTool",
       "typeVersion": 2,
       "position": [
-        624,
-        144
+        480,
+        208
       ],
-      "id": "588d9646-ebfb-446d-9b7f-e25536c2336d",
+      "id": "44af986c-8fdc-4432-8bc7-f2e7e2f67054",
       "name": "Get many records in Odoo",
       "credentials": {
-        "odooApi": {
-          "id": "wk0m0EOannib6rTw",
-          "name": "Odoo account 2"
+        "odooApiKeyApi": {
+          "id": "6VIbrz21Gw5Rt60p",
+          "name": "Odoo (API Key) account"
         }
       }
     },
@@ -89,13 +89,13 @@
       "parameters": {
         "descriptionType": "manual",
         "toolDescription": "Cherche une commande client par son numéro (exemple S00001) et donne son état et son montant total",
-        "authentication": "odooApi",
         "resource": "custom",
         "customResource": {
           "__rl": true,
           "value": "sale.order",
           "mode": "list",
-          "cachedResultName": "Sales Order"
+          "cachedResultName": "Sales Order",
+          "cachedResultUrl": ""
         },
         "limit": 5,
         "options": {
@@ -113,15 +113,15 @@
       "type": "n8n-nodes-base.odooTool",
       "typeVersion": 2,
       "position": [
-        720,
-        96
+        576,
+        160
       ],
-      "id": "84555e50-6433-4790-8e98-460e0d88da4f",
+      "id": "12d6e509-a8ae-4179-9d0f-50cdebf455a7",
       "name": "Get many records in Odoo1",
       "credentials": {
-        "odooApi": {
-          "id": "wk0m0EOannib6rTw",
-          "name": "Odoo account 2"
+        "odooApiKeyApi": {
+          "id": "6VIbrz21Gw5Rt60p",
+          "name": "Odoo (API Key) account"
         }
       }
     }
@@ -173,17 +173,17 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "fc0ad8c7-23c7-43af-a803-a92dfe87566b",
+  "versionId": "99230c3d-5888-46b9-9a4d-95e910a0df3c",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "213a7d60efb44ea0df65817ef304b441531322e005efcee299cd310fea48e738"
+    "instanceId": "12ae34ba20f96cc9efde4db5ebb17217e5a1f7b5e38c5e05c5b9e05c3e62dbda"
   },
   "nodeGroups": [],
-  "id": "fDl4yPDAypAR59rU",
+  "id": "IqWS5WP8Hs3rXHMe",
   "tags": []
 }
